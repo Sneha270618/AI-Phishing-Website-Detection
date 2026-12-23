@@ -1,0 +1,37 @@
+[
+    {
+        "url": "http://example.com/login",
+        "result": "Phishing Website",
+        "risk_score": 100.0
+    },
+    {
+        "url": "http://bank-account-verify.net",
+        "result": "Phishing Website",
+        "risk_score": 100.0
+    },
+    {
+        "url": "http://facebook-login-alert.com",
+        "result": "Phishing Website",
+        "risk_score": 100.0
+    },
+    {
+        "url": "https://www.github.com",
+        "result": "Legitimate Website",
+        "risk_score": 0.0
+    },
+    {
+        "url": "1. https://www.wikipedia.org",
+        "result": "Legitimate Website",
+        "risk_score": 0.0
+    },
+    {
+        "url": "http://secure-login-verify-account123.com/login",
+        "result": "Phishing Website",
+        "risk_score": 100.0
+    },
+    {
+        "url": "https://www.google.com",
+        "result": "Legitimate Website",
+        "risk_score": 0.0
+    }
+]

@@ -1,0 +1,133 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI-Based Phishing Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI-Based Phishing Website Detection</h1>
+
+        <p class="description">
+            Protect yourself from online threats.
+            Enter a website URL to check whether it is legitimate or suspicious.
+        </p>
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="Enter website URL..."
+                value="{{ url }}"
+                required
+            >
+
+            <button type="submit">Scan Website</button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+            {% if result == "Phishing Website" %}
+                <h2 class="phishing">⚠ {{ result }}</h2>
+            {% else %}
+                <h2 class="legitimate">✓ {{ result }}</h2>
+            {% endif %}
+
+            <p style="margin-top:15px;">
+                <b>Website:</b> {{ url }}
+            </p>
+
+            <p class="risk">
+                Phishing Risk Score: {{ risk_score }}%
+            </p>
+
+            <div class="risk-meter">
+
+                {% if risk_score >= 70 %}
+                    <div class="risk-fill high-risk"
+                         style="width: {{ risk_score }}%;">
+                    </div>
+                {% elif risk_score >= 40 %}
+                    <div class="risk-fill medium-risk"
+                         style="width: {{ risk_score }}%;">
+                    </div>
+                {% else %}
+                    <div class="risk-fill low-risk"
+                         style="width: {{ risk_score }}%;">
+                    </div>
+                {% endif %}
+
+            </div>
+
+            {% if risk_score >= 70 %}
+                <p class="risk-label phishing">HIGH RISK</p>
+            {% elif risk_score >= 40 %}
+                <p class="risk-label" style="color:orange;">MEDIUM RISK</p>
+            {% else %}
+                <p class="risk-label legitimate">LOW RISK</p>
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- Scan History -->
+
+        <div class="history">
+
+            <h2>Recent Scan History</h2>
+
+            {% if scan_history %}
+
+                {% for scan in scan_history %}
+
+                    <div class="history-item">
+
+                        <p><b>Website:</b> {{ scan.url }}</p>
+
+                        <p>
+                            <b>Result:</b>
+
+                            {% if scan.result == "Phishing Website" %}
+                                <span class="phishing">Phishing</span>
+                            {% else %}
+                                <span class="legitimate">Legitimate</span>
+                            {% endif %}
+
+                        </p>
+
+                        <p>
+                            <b>Risk Score:</b> {{ scan.risk_score }}%
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p>No scans performed yet.</p>
+
+            {% endif %}
+
+        </div>
+
+
+        <p class="footer">
+            AI-Powered Cybersecurity Project | Phishing Detection System
+        </p>
+
+    </div>
+
+</body>
+</html>
+```
